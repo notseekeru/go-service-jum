@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jum-db}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jum-secret}
+      POSTGRES_DB: ${POSTGRES_DB:-jum-db}
+    ports:
+      - "5432:5432"
+    shm_size: 256mb
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-jum-db} -d $${POSTGRES_DB:-jum-db}"]
+
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  pgdata:

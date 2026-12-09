@@ -3,16 +3,16 @@ BINARY_NAME=go-service-jum
 .PHONY: run build test fmt tidy clean
 
 run:
-	go run .
+	DATABASE_URL="postgres://jum-db:jum-secret@localhost:5432/jum-db?sslmode=disable" go run ./src
 
 build:
-	go build -o .bin/$(BINARY_NAME) .
+	go build -o .bin/$(BINARY_NAME) ./src
 
 test:
 	go test -v ./...
 
 fmt:
-	gofmt -s -w .
+	gofmt -s -w ./src
 
 tidy:
 	go mod tidy
